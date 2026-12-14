@@ -82,6 +82,12 @@ def main() -> int:
         raise SystemExit("entry is whitespace-only")
     if "\n" in line or "\r" in line:
         raise SystemExit("entry is not one line")
+    # Judge criterion 1: a single sentence. One terminal full stop,
+    # at the very end, and no other sentence-ending punctuation.
+    if not line.endswith(".") or line.count(".") != 1:
+        raise SystemExit("entry is not a single sentence")
+    if any(mark in line for mark in "!?;"):
+        raise SystemExit("entry carries extra sentence punctuation")
     line.encode("utf-8")  # raises if the line is not valid UTF-8 text
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
